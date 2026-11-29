@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>JavaScript Learning Academy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="JavaScript Learning Academy">
+      <span class="brand-mark">JS</span>
+      <span><strong>JavaScript</strong><small>LEARNING ACADEMY</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+    <nav id="mainNav">
+      <button class="nav-link active" data-page="dashboard">Dashboard</button>
+      <button class="nav-link" data-page="curriculum">Kurikulum</button>
+      <button class="nav-link" data-page="notes">Catatan</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="dashboardPage" class="page active">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">RUANG BELAJAR INTERAKTIF</p>
+          <h1>Belajar JavaScript<br><span>dari dasar sampai Vue.js</span></h1>
+          <p class="hero-copy">Belajar bertahap, praktik langsung, kerjakan kuis, dan pantau perkembanganmu.</p>
+          <button class="btn primary" id="continueBtn">Lanjutkan belajar <span>→</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="js-logo">JS</div><span class="float f1">{ }</span><span class="float f2">function()</span><span class="float f3">const</span></div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">📚</span><div><strong id="totalLessons">0</strong><small>Total materi</small></div></article>
+        <article class="stat-card"><span class="stat-icon">✅</span><div><strong id="completedLessons">0</strong><small>Materi selesai</small></div></article>
+        <article class="stat-card"><span class="stat-icon">📈</span><div><strong id="progressPercent">0%</strong><small>Progres belajar</small></div></article>
+      </div>
+
+      <section class="panel progress-panel">
+        <div class="section-heading"><div><p class="eyebrow">PERKEMBANGANMU</p><h2>Perjalanan belajar</h2></div><span id="progressLabel">0 dari 0 materi</span></div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading"><div><p class="eyebrow">MULAI DARI SINI</p><h2>Jalur pembelajaran</h2></div><button class="text-btn" data-goto="curriculum">Lihat semua →</button></div>
+        <div id="levelCards" class="level-grid"></div>
+      </section>
+      <p class="small muted">Progres dan catatan disimpan di browser perangkat ini menggunakan penyimpanan lokal.</p>
+    </section>
+
+    <section id="curriculumPage" class="page">
+      <div class="page-heading"><p class="eyebrow">ROADMAP TERSTRUKTUR</p><h1>Kurikulum belajar</h1><p>Ikuti materi secara berurutan. Coba contoh kode di editor latihan, lalu uji pemahamanmu.</p></div>
+      <div id="curriculumList" class="curriculum-list"></div>
+    </section>
+
+    <section id="lessonPage" class="page">
+      <button class="back-btn" data-goto="curriculum">← Kembali ke kurikulum</button>
+      <div id="lessonContent"></div>
+    </section>
+
+    <section id="quizPage" class="page">
+      <button class="back-btn" id="backToLesson">← Kembali ke materi</button>
+      <div id="quizContent"></div>
+    </section>
+
+    <section id="notesPage" class="page">
+      <div class="page-heading"><p class="eyebrow">JURNAL BELAJAR</p><h1>Catatan pemahaman</h1><p>Tulis apa yang sudah kamu pahami dan bagian yang masih membingungkan.</p></div>
+      <div class="panel notes-panel">
+        <label for="noteLesson">Pilih materi</label>
+        <select id="noteLesson"></select>
+        <label for="understood">Apa yang sudah saya pahami?</label>
+        <textarea id="understood" rows="4" placeholder="Contoh: Saya paham perbedaan let dan const..."></textarea>
+        <label for="confused">Apa yang masih membingungkan?</label>
+        <textarea id="confused" rows="4" placeholder="Tuliskan pertanyaan atau bagian yang perlu diulang..."></textarea>
+        <button class="btn primary" id="saveNoteBtn">Simpan catatan</button>
+      </div>
+      <div class="section-heading notes-heading"><h2>Catatan tersimpan</h2></div>
+      <div id="savedNotes" class="saved-notes"></div>
+    </section>
+  </main>
+
+  <footer><span class="brand-mark small-mark">JS</span><span>JavaScript Learning Academy</span><span class="muted">Belajar sedikit demi sedikit, konsisten setiap hari.</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
